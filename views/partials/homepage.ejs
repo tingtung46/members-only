@@ -1,0 +1,17 @@
+<section class="main-content">
+  <div>
+    <h1>Hullo <%= user.firstname %>!</h1>
+    <p>Wanna leave a message? Click button below.</p>
+    <button type="button">Create new message</button>
+  </div>
+
+  <div>
+    <h2>See what you and others said...</h2>
+
+    if (user.admin) {
+    <%- include('./admin-msgs.ejs', {msgs}) %>
+    } else {
+    <%- include('./msgs.ejs', {msgs}) %>
+    }
+  </div>
+</section>

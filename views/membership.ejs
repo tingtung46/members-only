@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join the club</title>
+</head>
+
+<body>
+  <section id="root">
+    <%- include('./partials/header.ejs', { user }) %>
+
+    <main>
+      <section class="wrapper-form">
+        <h1>Join the club</h1>
+
+        <form action="/membership" method="post">
+          <div>
+            <label for="membership">Enter the passcode to become a member.</label>
+            <input type="text" name="membership" id="membership">
+          </div>
+
+          <button type="submit">Join</button>
+        </form>
+      </section>
+
+      <p>Or back to <a href="/home">homepage</a></p>
+    </main>
+  </section>
+</body>
+
+</html>

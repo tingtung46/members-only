@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Message</title>
+</head>
+
+<body>
+  <section id="root">
+    <%- include('./partials/header.ejs', { user }) %>
+
+    <main>
+      <section class="wrapper-form">
+        <h1>Create New Message</h1>
+
+        <form action="/message" method="post">
+          <div>
+            <label for="title">Title</label>
+            <input type="text" name="title" id="title">
+          </div>
+
+          <div>
+            <label for="message"></label>
+            <textarea name="message" id="message"></textarea>
+          </div>
+
+          <button type="submit">Create</button>
+        </form>
+      </section>
+    </main>
+  </section>
+</body>
+
+</html>

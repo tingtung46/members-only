@@ -1,0 +1,10 @@
+<div class="messages">
+  <% msgs.forEach((msg) => { %>
+  <div class="msg">
+    <h3 class="title"><%= msg.title %></h3>
+    <p class="author"><%= msg.author %></p>
+    <p class="date"><%= msg.date %></p>
+    <p class="msg-content"><%= msg.message %></p>
+  </div>
+  <% }); %>
+</div>
