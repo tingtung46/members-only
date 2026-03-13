@@ -1,6 +1,7 @@
 const { Router } = require("express");
 const indexRouter = Router();
 const pageController = require("../controllers/pageController");
+const authController = require("../controllers/authController");
 
 indexRouter.get("/", pageController.welcomePageGet);
 
@@ -12,7 +13,8 @@ indexRouter.post("/log-in", pageController.logInPost);
 
 indexRouter.get("/log-out", pageController.logOutGet);
 
-indexRouter.get("/home", pageController.homeGet);
+indexRouter.get("/home", authController.isAuth, pageController.homeGet);
+indexRouter.get("/admin", authController.isAdmin, pageController.adminGet);
 
 indexRouter.get("/membership", pageController.membershipGet);
 

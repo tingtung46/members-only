@@ -4,7 +4,7 @@ const bcrypt = require("bcryptjs");
 
 const welcomePageGet = async (req, res) => {
   const messages = await db.getAllMsgs();
-  const user = req.user;
+  const user = await req.user;
 
   user ? res.redirect("/home") : res.render("index", { msgs: messages });
 };
@@ -36,12 +36,22 @@ const signUpPost = async (req, res, next) => {
 
 const homeGet = async (req, res) => {
   const messages = await db.getAllMsgs();
+  const user = await req.user;
 
-  res.render("home", { user: req.user, msgs: messages });
+  res.render("home", { user, msgs: messages });
 };
 
-const membershipGet = (req, res) => {
-  res.render("membership", { user: req.user });
+const membershipGet = async (req, res) => {
+  const user = await req.user;
+
+  res.render("membership", { user });
+};
+
+const adminGet = async (req, res) => {
+  const messages = await db.getAllMsgs();
+  const user = await req.user;
+
+  res.render("admin", { user, msgs: messages });
 };
 
 const logInGet = (req, res) => {
@@ -70,5 +80,6 @@ module.exports = {
   logInPost,
   logOutGet,
   homeGet,
+  adminGet,
   membershipGet,
 };
