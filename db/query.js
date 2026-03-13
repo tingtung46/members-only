@@ -5,17 +5,10 @@ async function getAllMsgs() {
   return rows;
 }
 
-async function addUser(
-  firstname,
-  lastname,
-  username,
-  password,
-  membership,
-  isAdmin,
-) {
+async function addUser(firstname, lastname, username, password, isAdmin) {
   await pool.query(
-    "INSERT INTO users (firstname, lastname, username, password, membership, isAdmin) VALUES ($1, $2, $3, $4, $5)",
-    [firstname, lastname, username, password, membership, isAdmin],
+    "INSERT INTO users (firstname, lastname, username, password, isAdmin) VALUES ($1, $2, $3, $4)",
+    [firstname, lastname, username, password, isAdmin],
   );
 }
 
@@ -44,6 +37,13 @@ async function deleteMsg(id) {
   await pool.query("DELETE FROM messages WHERE id = $1", [id]);
 }
 
+async function changeMembership(id, membership) {
+  await pool.query("UPDATE users SET membership = $2 WHERE id = $1", [
+    id,
+    membership,
+  ]);
+}
+
 module.exports = {
   addUser,
   addMsg,
@@ -51,4 +51,5 @@ module.exports = {
   getUserByUsername,
   getUserById,
   deleteMsg,
+  changeMembership,
 };
