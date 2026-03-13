@@ -13,6 +13,13 @@
 
     <main>
       <%- (include('./partials/homepage.ejs', { user, msgs })) %>
+
+      <% if (!user.membership) { %>
+      <section class="membership">
+        <p>Whoops! It seems you can't see whose the author and when the message sent is. Let's become a member of this club to see those authors and dates!</p>
+        <a href="/membership">Become a member</a>
+      </section>
+      <% }; %>
     </main>
   </section>
 </body>

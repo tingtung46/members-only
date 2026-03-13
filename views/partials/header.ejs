@@ -1,6 +1,6 @@
 <header>
   <h1>Stressor</h1>
-  <% if (user.membership === false || user.admin === false) { %>
+  <% if (user.membership === false && user.admin === false) { %>
   <a href="/membership">Membership</a>
   <% }; %>
   <button type="button">Log out</button>

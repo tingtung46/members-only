@@ -2,8 +2,15 @@
   <% msgs.forEach((msg) => { %>
   <div class="msg">
     <h3 class="title"><%= msg.title %></h3>
+
+    <% if (local.user && user.membership) { %>
     <p class="author"><%= msg.author %></p>
     <p class="date"><%= msg.date %></p>
+    <% } else { %>
+    <p class="author blur"><%= msg.author %></p>
+    <p class="date blur"><%= msg.date %></p>
+    <% }; %>
+
     <p class="msg-content"><%= msg.message %></p>
   </div>
   <% }); %>
