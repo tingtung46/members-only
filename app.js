@@ -4,18 +4,16 @@ const app = express();
 const indexRouter = require("./routes/indexRouter");
 const assetsPath = path.join(__dirname, "public");
 const session = require("express-session");
-const pgSession = require("connect-pg-simple");
+const pgSession = require("connect-pg-simple")(session);
 const pool = require("./db/pool");
+const passport = require("./controllers/passportController");
 require("dotenv").config();
 
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
 app.use(express.urlencoded({ extended: true }));
-
 app.use(express.static(assetsPath));
-
-app.use("/", indexRouter);
 
 app.use(
   session({
@@ -29,6 +27,9 @@ app.use(
     cookie: { maxAge: 30 * 24 * 60 * 60 * 1000 },
   }),
 );
+app.use(passport.session());
+
+app.use("/", indexRouter);
 
 app.use((err, req, res, next) => {
   res.status(err.statusCode || 500).send(err.message);

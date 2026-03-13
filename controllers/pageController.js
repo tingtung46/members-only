@@ -1,4 +1,6 @@
 const db = require("../db/query");
+const passport = require("passport");
+const bcrypt = require("bcryptjs");
 
 const welcomePageGet = async (req, res) => {
   const messages = await db.getAllMsgs();
@@ -26,7 +28,7 @@ const signUpPost = async (req, res, next) => {
       await db.addUser(firstname, lastname, username, hashedPassword, isAdmin);
     }
 
-    res.redirect("/home");
+    res.redirect("/log-in");
   } catch (err) {
     next(err);
   }
@@ -42,10 +44,31 @@ const membershipGet = (req, res) => {
   res.render("membership", { user: req.user });
 };
 
+const logInGet = (req, res) => {
+  res.render("log-in");
+};
+
+const logInPost = passport.authenticate("local", {
+  successRedirect: "/home",
+  failureRedirect: "/log-in",
+});
+
+const logOutGet = (req, res, next) => {
+  req.logout((err) => {
+    if (err) {
+      return next(err);
+    }
+    res.render("log-out");
+  });
+};
+
 module.exports = {
   welcomePageGet,
   signUpGet,
   signUpPost,
+  logInGet,
+  logInPost,
+  logOutGet,
   homeGet,
   membershipGet,
 };

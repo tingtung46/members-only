@@ -1,13 +1,13 @@
 const pool = require("./pool");
 
 async function getAllMsgs() {
-  const { rows } = await pool.query("SELECT * FROM messages ORDER BY id DSC");
+  const { rows } = await pool.query("SELECT * FROM messages ORDER BY id ASC");
   return rows;
 }
 
 async function addUser(firstname, lastname, username, password, isAdmin) {
   await pool.query(
-    "INSERT INTO users (firstname, lastname, username, password, isAdmin) VALUES ($1, $2, $3, $4)",
+    "INSERT INTO users (firstname, lastname, username, password, admin) VALUES ($1, $2, $3, $4, $5)",
     [firstname, lastname, username, password, isAdmin],
   );
 }
@@ -16,14 +16,14 @@ async function getUserByUsername(username) {
   const { rows } = await pool.query("SELECT * FROM users WHERE username = $1", [
     username,
   ]);
-  return rows;
+  return rows[0];
 }
 
 async function getUserById(userId) {
   const { rows } = await pool.query("SELECT * FROM users WHERE id = $1", [
     userId,
   ]);
-  return rows;
+  return rows[0];
 }
 
 async function addMsg(author, date, title, msg) {
