@@ -24,11 +24,13 @@ const signUpPost = async (req, res, next) => {
     if (admpass === admPasscode) {
       isAdmin = true;
       await db.addUser(firstname, lastname, username, hashedPassword, isAdmin);
-    } else {
+      res.redirect("/log-in");
+    } else if (admpass === "") {
       await db.addUser(firstname, lastname, username, hashedPassword, isAdmin);
+      res.redirect("/log-in");
+    } else {
+      res.redirect("/sign-up");
     }
-
-    res.redirect("/log-in");
   } catch (err) {
     next(err);
   }
