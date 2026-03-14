@@ -47,6 +47,27 @@ const membershipGet = async (req, res) => {
   res.render("membership", { user });
 };
 
+const membershipPost = async (req, res, next) => {
+  const { membership } = req.body;
+  let isMembership = false;
+  const membershipPasscode = process.env.MEMBER_PASSCODE;
+
+  try {
+    const user = await req.user;
+
+    if (membership === membershipPasscode) {
+      isMembership = true;
+      await db.changeMembership(user.id, isMembership);
+
+      res.redirect("/home");
+    } else {
+      res.redirect("/membership");
+    }
+  } catch (err) {
+    next(err);
+  }
+};
+
 const adminGet = async (req, res) => {
   const messages = await db.getAllMsgs();
   const user = await req.user;
@@ -82,4 +103,5 @@ module.exports = {
   homeGet,
   adminGet,
   membershipGet,
+  membershipPost,
 };

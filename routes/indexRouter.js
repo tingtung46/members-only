@@ -17,5 +17,6 @@ indexRouter.get("/home", authController.isAuth, pageController.homeGet);
 indexRouter.get("/admin", authController.isAdmin, pageController.adminGet);
 
 indexRouter.get("/membership", pageController.membershipGet);
+indexRouter.post("/membership", pageController.membershipPost);
 
 module.exports = indexRouter;
