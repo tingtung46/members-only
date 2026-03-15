@@ -20,8 +20,8 @@
 
         <form action="/sign-up" method="post">
           <div>
-            <label for="firstname">First Name</label>
-            <input type="text" name="firstname" id="firstname">
+            <label for="firstname">First Name <span>*</span></label>
+            <input type="text" name="firstname" id="firstname" required>
           </div>
 
           <div>
@@ -30,13 +30,13 @@
           </div>
 
           <div>
-            <label for="username">Username</label>
-            <input type="text" name="username" id="username">
+            <label for="username">Username <span>*</span></label>
+            <input type="text" name="username" id="username" required>
           </div>
 
           <div>
-            <label for="password">Password</label>
-            <input type="password" name="password" id="password">
+            <label for="password">Password <span>*</span></label>
+            <input type="password" name="password" id="password" required>
           </div>
 
           <div>

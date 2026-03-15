@@ -7,6 +7,7 @@ const { USERNAME, PASSWORD } = process.env;
 const SQL = `
 CREATE TABLE IF NOT EXISTS users ( 
   id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+  user_id VARCHAR ( 255 ),
   firstname VARCHAR ( 255 ),
   lastname VARCHAR ( 255 ),
   username VARCHAR ( 255 ),

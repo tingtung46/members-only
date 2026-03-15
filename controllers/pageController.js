@@ -1,6 +1,7 @@
 const db = require("../db/query");
 const bcrypt = require("bcryptjs");
 const { format } = require("date-fns");
+const { v4 } = require("uuid");
 
 const welcomePageGet = async (req, res) => {
   const messages = await db.getAllMsgs();
@@ -23,17 +24,32 @@ const signUpPost = async (req, res, next) => {
   const { firstname, lastname, username, password, admpass } = req.body;
   let isAdmin = false;
   const admPasscode = process.env.ADM_PASSCODE;
+  const userId = v4();
 
   try {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     if (admpass === admPasscode) {
       isAdmin = true;
-      await db.addUser(firstname, lastname, username, hashedPassword, isAdmin);
+      await db.addUser(
+        userId,
+        firstname,
+        lastname,
+        username,
+        hashedPassword,
+        isAdmin,
+      );
 
       res.redirect("/log-in");
     } else if (admpass === "") {
-      await db.addUser(firstname, lastname, username, hashedPassword, isAdmin);
+      await db.addUser(
+        userId,
+        firstname,
+        lastname,
+        username,
+        hashedPassword,
+        isAdmin,
+      );
 
       res.redirect("/log-in");
     } else {
@@ -67,7 +83,7 @@ const membershipPost = async (req, res, next) => {
 
     if (membership === membershipPasscode) {
       isMembership = true;
-      await db.changeMembership(user.id, isMembership);
+      await db.changeMembership(user.user_id, isMembership);
 
       res.redirect("/home");
     } else {
