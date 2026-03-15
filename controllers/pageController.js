@@ -4,7 +4,7 @@ const { format } = require("date-fns");
 
 const welcomePageGet = async (req, res) => {
   const messages = await db.getAllMsgs();
-  const user = await req.user;
+  const user = req.user;
 
   if (user && user.admin) {
     res.redirect("/admin");
@@ -46,13 +46,13 @@ const signUpPost = async (req, res, next) => {
 
 const homeGet = async (req, res) => {
   const messages = await db.getAllMsgs();
-  const user = await req.user;
+  const user = req.user;
 
   res.render("home", { user, msgs: messages });
 };
 
-const membershipGet = async (req, res) => {
-  const user = await req.user;
+const membershipGet = (req, res) => {
+  const user = req.user;
 
   res.render("membership", { user });
 };
@@ -63,7 +63,7 @@ const membershipPost = async (req, res, next) => {
   const membershipPasscode = process.env.MEMBER_PASSCODE;
 
   try {
-    const user = await req.user;
+    const user = req.user;
 
     if (membership === membershipPasscode) {
       isMembership = true;
@@ -80,7 +80,7 @@ const membershipPost = async (req, res, next) => {
 
 const adminGet = async (req, res) => {
   const messages = await db.getAllMsgs();
-  const user = await req.user;
+  const user = req.user;
 
   res.render("admin", { user, msgs: messages });
 };
@@ -89,8 +89,8 @@ const logInGet = (req, res) => {
   res.render("log-in");
 };
 
-const logInPost = async (req, res) => {
-  const user = await req.user;
+const logInPost = (req, res) => {
+  const user = req.user;
 
   user.admin ? res.redirect("/admin") : res.redirect("/home");
 };
@@ -104,7 +104,7 @@ const addMsgGet = async (req, res) => {
 const addMsgPost = async (req, res) => {
   const { title, message } = req.body;
   const date = format(new Date(), "Pp");
-  const user = await req.user;
+  const user = req.user;
 
   await db.addMsg(user.firstname, date, title, message);
 
