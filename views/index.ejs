@@ -20,11 +20,11 @@
         <a href="/sign-up">Sign Up</a>
       </section>
 
-      <% if (msgs.length) { %>
+      <% if (locals.msgs && msgs.length) { %>
       <section>
         <h2>Recent messages</h2>
 
-        <%- include('./partials/msgs.ejs', { msgs }) %>
+        <%- include('./partials/msgs.ejs') %>
       </section>
       <% }; %>
     </main>

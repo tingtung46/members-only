@@ -6,6 +6,7 @@ const assetsPath = path.join(__dirname, "public");
 const session = require("express-session");
 const pgSession = require("connect-pg-simple")(session);
 const pool = require("./db/pool");
+const db = require("./db/query");
 const passport = require("./controllers/passportController");
 require("dotenv").config();
 
@@ -29,8 +30,10 @@ app.use(
 );
 app.use(passport.session());
 
-app.use((req, res, next) => {
-  console.log(req.user);
+app.use(async (req, res, next) => {
+  const messages = await db.getAllMsgs();
+  res.locals.user = req.user;
+  res.locals.msgs = messages;
   next();
 });
 

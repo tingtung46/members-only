@@ -3,7 +3,7 @@
   <div class="msg">
     <h3 class="title"><%= msg.title %></h3>
 
-    <% if (user && user.membership) { %>
+    <% if (locals.user && user.membership) { %>
     <p class="author"><%= msg.author %></p>
     <p class="date"><%= msg.date %></p>
     <% } else { %>

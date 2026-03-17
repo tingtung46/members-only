@@ -2,9 +2,10 @@ const db = require("../db/query");
 const bcrypt = require("bcryptjs");
 const { format } = require("date-fns");
 const { v4 } = require("uuid");
+const { validationResult, matchedData } = require("express-validator");
+const validation = require("./validationController");
 
 const welcomePageGet = async (req, res) => {
-  const messages = await db.getAllMsgs();
   const user = req.user;
 
   if (user && user.admin) {
@@ -12,7 +13,7 @@ const welcomePageGet = async (req, res) => {
   } else if (user) {
     res.redirect("/home");
   } else {
-    res.render("index", { user, msgs: messages });
+    res.render("index");
   }
 };
 
@@ -20,45 +21,54 @@ const signUpGet = (req, res) => {
   res.render("sign-up");
 };
 
-const signUpPost = async (req, res, next) => {
-  const { firstname, lastname, username, password, admpass } = req.body;
-  let isAdmin = false;
-  const admPasscode = process.env.ADM_PASSCODE;
-  const userId = v4();
-
-  try {
-    const hashedPassword = await bcrypt.hash(password, 10);
-
-    if (admpass === admPasscode) {
-      isAdmin = true;
-      await db.addUser(
-        userId,
-        firstname,
-        lastname,
-        username,
-        hashedPassword,
-        isAdmin,
-      );
-
-      res.redirect("/log-in");
-    } else if (admpass === "") {
-      await db.addUser(
-        userId,
-        firstname,
-        lastname,
-        username,
-        hashedPassword,
-        isAdmin,
-      );
-
-      res.redirect("/log-in");
-    } else {
-      res.redirect("/sign-up");
+const signUpPost = [
+  validation.validateUser,
+  async (req, res, next) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).render("sign-up", { errors: errors.array() });
     }
-  } catch (err) {
-    next(err);
-  }
-};
+
+    const { firstname, lastname, username, password, admpass } = req.body;
+
+    let isAdmin = false;
+    const admPasscode = process.env.ADM_PASSCODE;
+    const userId = v4();
+
+    try {
+      const hashedPassword = await bcrypt.hash(password, 10);
+
+      if (admpass === admPasscode) {
+        isAdmin = true;
+        await db.addUser(
+          userId,
+          firstname,
+          lastname,
+          username,
+          hashedPassword,
+          isAdmin,
+        );
+
+        res.redirect("/log-in");
+      } else if (admpass === "") {
+        await db.addUser(
+          userId,
+          firstname,
+          lastname,
+          username,
+          hashedPassword,
+          isAdmin,
+        );
+
+        res.redirect("/log-in");
+      } else {
+        res.status(400).render("sign-up");
+      }
+    } catch (err) {
+      next(err);
+    }
+  },
+];
 
 const homeGet = async (req, res) => {
   const messages = await db.getAllMsgs();

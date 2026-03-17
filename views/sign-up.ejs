@@ -18,9 +18,11 @@
       <section class="wrapper-form">
         <h1>Sign Up</h1>
 
+        <%- include('./error/validationError.ejs') %>
+
         <form action="/sign-up" method="post">
           <div>
-            <label for="firstname">First Name <span>*</span></label>
+            <label for="firstname">First Name<span>*</span></label>
             <input type="text" name="firstname" id="firstname" required>
           </div>
 
@@ -30,13 +32,18 @@
           </div>
 
           <div>
-            <label for="username">Username <span>*</span></label>
+            <label for="username">Username<span>*</span></label>
             <input type="text" name="username" id="username" required>
           </div>
 
           <div>
-            <label for="password">Password <span>*</span></label>
+            <label for="password">Password<span>*</span></label>
             <input type="password" name="password" id="password" required>
+          </div>
+
+          <div>
+            <label for="passwordConfirmation">Confirm password<span>*</span></label>
+            <input type="password" name="passwordConfirmation" id="passwordConfirmation" required>
           </div>
 
           <div>
