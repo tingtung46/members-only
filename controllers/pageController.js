@@ -2,7 +2,7 @@ const db = require("../db/query");
 const bcrypt = require("bcryptjs");
 const { format } = require("date-fns");
 const { v4 } = require("uuid");
-const { validationResult, matchedData } = require("express-validator");
+const { validationResult } = require("express-validator");
 const validation = require("./validationController");
 
 const welcomePageGet = async (req, res) => {
@@ -62,7 +62,7 @@ const signUpPost = [
 
         res.redirect("/log-in");
       } else {
-        res.status(400).render("sign-up");
+        res.status(400).render("sign-up", { err: "Wrong passcode" });
       }
     } catch (err) {
       next(err);
@@ -71,44 +71,31 @@ const signUpPost = [
 ];
 
 const homeGet = async (req, res) => {
-  const messages = await db.getAllMsgs();
-  const user = req.user;
-
-  res.render("home", { user, msgs: messages });
+  res.render("home");
 };
 
 const membershipGet = (req, res) => {
-  const user = req.user;
-
-  res.render("membership", { user });
+  res.render("membership");
 };
 
 const membershipPost = async (req, res, next) => {
   const { membership } = req.body;
   let isMembership = false;
   const membershipPasscode = process.env.MEMBER_PASSCODE;
+  const user = req.user;
 
-  try {
-    const user = req.user;
+  if (membership === membershipPasscode) {
+    isMembership = true;
+    await db.changeMembership(user.user_id, isMembership);
 
-    if (membership === membershipPasscode) {
-      isMembership = true;
-      await db.changeMembership(user.user_id, isMembership);
-
-      res.redirect("/home");
-    } else {
-      res.redirect("/membership");
-    }
-  } catch (err) {
-    next(err);
+    res.redirect("/home");
+  } else {
+    res.status(400).render("membership", { err: "Wrong passcode" });
   }
 };
 
 const adminGet = async (req, res) => {
-  const messages = await db.getAllMsgs();
-  const user = req.user;
-
-  res.render("admin", { user, msgs: messages });
+  res.render("admin");
 };
 
 const logInGet = (req, res) => {
@@ -122,9 +109,7 @@ const logInPost = (req, res) => {
 };
 
 const addMsgGet = async (req, res) => {
-  const user = await req.user;
-
-  res.render("new-message", { user });
+  res.render("new-message");
 };
 
 const addMsgPost = async (req, res) => {

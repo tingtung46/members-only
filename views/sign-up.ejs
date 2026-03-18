@@ -49,6 +49,9 @@
           <div>
             <label for="admpass">(Optional) Enter the passcode to become admin</label>
             <input type="password" name="admpass" id="admpass">
+            <% if (locals.err) { %>
+            <span><%= err %></span>
+            <% }; %>
           </div>
 
           <button type="submit">Sign up</button>

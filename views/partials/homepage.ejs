@@ -9,9 +9,9 @@
     <h2>See what you and others said...</h2>
 
     <% if (user.admin && msgs.length) { %>
-    <%- include('./admin-msgs.ejs', { msgs }) %>
+    <%- include('./admin-msgs.ejs') %>
     <% } else if (!user.admin && msgs.length) { %>
-    <%- include('./msgs.ejs', { msgs, user }) %>
+    <%- include('./msgs.ejs') %>
     <% } else { %>
     <p>No messages yet.</p>
     <% }; %>

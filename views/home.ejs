@@ -9,10 +9,10 @@
 
 <body>
   <section id="root">
-    <%- include('./partials/header.ejs', { user }) %>
+    <%- include('./partials/header.ejs') %>
 
     <main>
-      <%- (include('./partials/homepage.ejs', { user, msgs })) %>
+      <%- (include('./partials/homepage.ejs')) %>
 
       <% if (!user.membership) { %>
       <section class="membership">

@@ -9,7 +9,7 @@
 
 <body>
   <section id="root">
-    <%- include('./partials/header.ejs', { user }) %>
+    <%- include('./partials/header.ejs') %>
 
     <main>
       <section class="wrapper-form">
@@ -19,6 +19,9 @@
           <div>
             <label for="membership">Enter the passcode to become a member.</label>
             <input type="password" name="membership" id="membership">
+            <% if (locals.err) { %>
+            <span><%= err %></span>
+            <% }; %>
           </div>
 
           <button type="submit">Join</button>
