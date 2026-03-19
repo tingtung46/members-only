@@ -4,6 +4,7 @@ const { format } = require("date-fns");
 const { v4 } = require("uuid");
 const { validationResult } = require("express-validator");
 const validation = require("./validationController");
+const passport = require("passport");
 
 const welcomePageGet = async (req, res) => {
   const user = req.user;
@@ -102,10 +103,26 @@ const logInGet = (req, res) => {
   res.render("log-in");
 };
 
-const logInPost = (req, res) => {
-  const user = req.user;
+const logInPost = (req, res, next) => {
+  passport.authenticate("local", (err, user) => {
+    if (err) {
+      return next(err);
+    } else if (!user) {
+      return res
+        .status(401)
+        .render("log-in", { err: "Check username and password again" });
+    }
 
-  user.admin ? res.redirect("/admin") : res.redirect("/home");
+    req.logIn(user, (err) => {
+      const user = req.user;
+
+      if (err) {
+        return next(err);
+      }
+
+      user.admin ? res.redirect("/admin") : res.redirect("/home");
+    });
+  })(req, res, next);
 };
 
 const addMsgGet = async (req, res) => {

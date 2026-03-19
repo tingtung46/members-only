@@ -28,6 +28,9 @@
           </div>
 
           <button type="submit">Log in</button>
+          <% if (locals.err) { %>
+          <span><%= err %></span>
+          <% }; %>
         </form>
       </section>
     </main>

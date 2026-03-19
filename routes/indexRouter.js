@@ -10,11 +10,7 @@ indexRouter.get("/sign-up", pageController.signUpGet);
 indexRouter.post("/sign-up", pageController.signUpPost);
 
 indexRouter.get("/log-in", pageController.logInGet);
-indexRouter.post(
-  "/log-in",
-  passport.authenticate("local", { failureRedirect: "/log-in" }),
-  pageController.logInPost,
-);
+indexRouter.post("/log-in", pageController.logInPost);
 
 indexRouter.get("/log-out", pageController.logOutGet);
 
