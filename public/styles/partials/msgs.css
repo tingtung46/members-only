@@ -1,0 +1,26 @@
+.messages {
+  max-height: 40%;
+  padding: 0.7rem;
+  background-color: rgba(51, 50, 50, 0.5);
+  border-radius: 8px;
+  overflow: auto;
+
+  & .msg {
+    padding: 0.25rem 0.7rem;
+    border-radius: 8px;
+    background-color: rgba(65, 64, 64, 0.5);
+
+    & .author {
+      font-weight: 600;
+    }
+
+    & .date {
+      font-size: 0.65rem;
+      margin-bottom: 2rem;
+    }
+
+    & .blur {
+      filter: blur(4px);
+    }
+  }
+}

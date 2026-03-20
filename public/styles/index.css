@@ -1,0 +1,72 @@
+@import url("./reset.css");
+@import url("./partials/msgs.css");
+
+main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.wrapper-header {
+  width: 100%;
+  margin-top: 2rem;
+  border-radius: 8px;
+  background-color: rgba(68, 66, 66, 0.4);
+  padding: 1rem;
+  margin-bottom: 2rem;
+
+  & .header {
+    margin-bottom: 1rem;
+
+    & h1 {
+      text-align: center;
+    }
+
+    & p {
+      text-align: center;
+    }
+  }
+
+  & .auth-user {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+
+    & a {
+      display: inline-block;
+      font-weight: 600;
+      padding: 0.6rem 1.5rem;
+      background-color: rgba(11, 71, 139, 0.5);
+      border-radius: 8px;
+
+      &:hover {
+        background-color: rgba(14, 83, 161, 0.5);
+      }
+    }
+
+    & .sign-up {
+      background-color: rgba(51, 187, 24, 0.7);
+
+      &:hover {
+        background-color: rgba(55, 201, 26, 0.7);
+      }
+    }
+  }
+}
+
+.wrapper-messages {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.messages-details {
+  width: 80%;
+
+  & h2 {
+    margin-bottom: 1rem;
+  }
+}

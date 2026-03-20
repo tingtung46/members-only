@@ -5,29 +5,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Welcome to the club!</title>
+  <link rel="stylesheet" href="/styles/index.css">
 </head>
 
 <body>
   <section id="root">
     <main>
-      <section class="header">
-        <h1>Welcome to the relieve stress club!</h1>
-        <p>Lash out your problem or wish here by writing anonymous post here.</p>
+      <section class="wrapper-header">
+        <section class="header">
+          <h1>Welcome to the relieve stress club!</h1>
+          <p>Lash out your problem or wish here by writing anonymous post here.</p>
+        </section>
+        <section class="auth-user">
+          <a href="/log-in">Log in</a>
+          <a href="/sign-up" class="sign-up">Sign up</a>
+        </section>
       </section>
-
-      <section class="auth-user">
-        <a href="/log-in">Log in</a>
-        <a href="/sign-up">Sign Up</a>
-      </section>
-
       <% if (locals.msgs && msgs.length) { %>
-      <section>
-        <h2>Recent messages</h2>
-
-        <%- include('./partials/msgs.ejs') %>
+      <section class="wrapper-messages">
+        <div class="messages-details">
+          <h2>Recent messages</h2>
+          <%- include('./partials/msgs.ejs') %>
+        </div>
       </section>
       <% }; %>
     </main>
+    </sextion>
   </section>
 </body>
 
