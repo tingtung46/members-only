@@ -5,32 +5,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Log In</title>
+  <link rel="stylesheet" href="/styles/log-in.css">
 </head>
 
 <body>
   <section id="root">
     <header>
       <h1>Stressor</h1>
-      <a href="/sign-up">Sign up</a>
+      <a href="/sign-up" class="sign-up">Sign up</a>
     </header>
 
     <main>
       <section class="wrapper-form">
+        <h1>Log in</h1>
+
         <form action="/log-in" method="post">
-          <div>
+          <div class="input-form">
             <label for="username">Username</label>
             <input type="text" name="username" id="username">
           </div>
 
-          <div>
+          <div class="input-form">
             <label for="password">Password</label>
             <input type="password" name="password" id="password">
           </div>
 
-          <button type="submit">Log in</button>
           <% if (locals.err) { %>
           <span><%= err %></span>
           <% }; %>
+
+          <button type="submit">Log in</button>
         </form>
       </section>
     </main>
