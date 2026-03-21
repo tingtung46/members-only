@@ -1,0 +1,10 @@
+ul {
+  margin-bottom: 1rem;
+  padding: 0;
+
+  & li {
+    list-style: none;
+    font-size: 0.8rem;
+    color: rgb(253, 57, 57);
+  }
+}
