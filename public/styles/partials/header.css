@@ -1,0 +1,38 @@
+header {
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  & h1 {
+    & a {
+      background-color: transparent;
+
+      &:hover {
+        background-color: transparent;
+      }
+    }
+  }
+
+  & .nav-membership {
+    border-radius: 4px;
+    background-color: transparent;
+
+    &:hover {
+      border-bottom: 4px solid rgba(65, 64, 64, 0.5);
+      background-color: transparent;
+    }
+  }
+
+  & .log-out {
+    display: inline-block;
+    font-weight: 600;
+    padding: 0.6rem 1.5rem;
+    border-radius: 8px;
+    background-color: rgba(187, 89, 24, 0.7);
+
+    &:hover {
+      background-color: rgba(201, 125, 26, 0.7);
+    }
+  }
+}
