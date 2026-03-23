@@ -4,11 +4,11 @@
     <h3 class="title"><%= msg.title %></h3>
 
     <% if (locals.user && user.membership) { %>
-    <p class="author"><%= msg.author %></p>
-    <p class="date"><%= msg.date %></p>
+    <p class="author">Author: <%= msg.author %></p>
+    <p class="date">Posted: <%= msg.date %></p>
     <% } else { %>
-    <p class="author blur"><%= msg.author %></p>
-    <p class="date blur"><%= msg.date %></p>
+    <p class="author blur">Author: <%= msg.author %></p>
+    <p class="date blur">Posted: <%= msg.date %></p>
     <% }; %>
 
     <p class="msg-content"><%= msg.message %></p>

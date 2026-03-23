@@ -1,11 +1,11 @@
 <section class="main-content">
-  <div>
+  <div class="opening">
     <h1>Hullo <%= user.firstname %>!</h1>
     <p>Wanna leave a message? Click button below.</p>
-    <a href="/message">Create new message</a>
+    <a href="/message" class="message">Create new message</a>
   </div>
 
-  <div>
+  <div class="wrapper-messages">
     <h2>See what you and others said...</h2>
 
     <% if (user.admin && msgs.length) { %>

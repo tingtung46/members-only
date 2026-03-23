@@ -1,0 +1,19 @@
+.main-content {
+  width: 80%;
+
+  & .opening {
+    margin-bottom: 2.5rem;
+
+    & p {
+      margin-bottom: 1rem;
+    }
+  }
+
+  & .wrapper-messages {
+    margin-bottom: 2.5rem;
+
+    & h2 {
+      margin-bottom: 1rem;
+    }
+  }
+}

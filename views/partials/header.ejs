@@ -1,7 +1,12 @@
 <header>
-  <h1>Stressor</h1>
-  <% if (user.membership === false && user.admin === false) { %>
-  <a href="/membership">Membership</a>
+  <% if (user.admin) { %>
+  <h1><a href="/admin">Stressor</a></h1>
+  <% } else { %>
+  <h1><a href="/home">Stressor</a></h1>
   <% }; %>
-  <a href="/log-out">Log out</a>
+
+  <% if (!user.membership && !user.admin) { %>
+  <a href="/membership" class="nav-membership">Membership</a>
+  <% }; %>
+  <a href="/log-out" class="log-out">Log out</a>
 </header>

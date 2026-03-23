@@ -1,0 +1,39 @@
+@import url("./reset.css");
+@import url("./partials/header.css");
+@import url("./partials/homepage.css");
+@import url("./partials//msgs.css");
+
+main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+a {
+  display: inline-block;
+  font-weight: 600;
+  padding: 0.6rem 1.5rem;
+  background-color: rgba(51, 50, 50, 0.5);
+  border-radius: 8px;
+
+  &:hover {
+    background-color: rgba(65, 64, 64, 0.5);
+  }
+}
+
+.membership {
+  width: 80%;
+
+  & p {
+    margin-bottom: 1rem;
+  }
+
+  & a {
+    background-color: rgba(124, 39, 204, 0.5);
+
+    &:hover {
+      background-color: rgba(142, 45, 233, 0.5);
+    }
+  }
+}
