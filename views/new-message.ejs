@@ -5,6 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>New Message</title>
+
+  <link rel="stylesheet" href="/styles/new-message.css">
 </head>
 
 <body>
@@ -16,14 +18,14 @@
         <h1>Create New Message</h1>
 
         <form action="/message" method="post">
-          <div>
+          <div class="input-form">
             <label for="title">Title</label>
             <input type="text" name="title" id="title">
           </div>
 
-          <div>
+          <div class="input-form">
             <label for="message">Message</label>
-            <textarea name="message" id="message"></textarea>
+            <textarea name="message" id="message" cols="30" rows="10"></textarea>
           </div>
 
           <button type="submit">Create</button>
