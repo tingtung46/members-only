@@ -1,0 +1,66 @@
+@import url("./reset.css");
+
+header {
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  & .auth-user {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+
+    & .sign-up {
+      display: inline-block;
+      font-weight: 600;
+      padding: 0.6rem 1.5rem;
+      border-radius: 8px;
+      background-color: rgba(51, 187, 24, 0.7);
+
+      &:hover {
+        background-color: rgba(55, 201, 26, 0.7);
+      }
+    }
+
+    & .log-in {
+      display: inline-block;
+      font-weight: 600;
+      padding: 0.6rem 1.5rem;
+      border-radius: 8px;
+      background-color: rgba(11, 71, 139, 0.5);
+
+      &:hover {
+        background-color: rgba(14, 83, 161, 0.5);
+      }
+    }
+  }
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.main-content {
+  width: 80%;
+  margin: 4rem 0;
+
+  & h1 {
+    margin-bottom: 2.5rem;
+  }
+
+  & p {
+    & a {
+      color: rgb(21, 193, 206);
+
+      &:hover {
+        color: rgb(22, 213, 226);
+        text-decoration: underline;
+      }
+    }
+  }
+}
