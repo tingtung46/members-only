@@ -1,14 +1,15 @@
 .messages {
-  max-height: 40%;
+  max-height: 60vh;
   padding: 0.7rem;
   background-color: rgba(51, 50, 50, 0.5);
   border-radius: 8px;
   overflow: auto;
 
   & .msg {
-    padding: 0.25rem 0.7rem;
+    padding: 0.7rem;
     border-radius: 8px;
     background-color: rgba(65, 64, 64, 0.5);
+    margin-bottom: 1rem;
 
     & .author {
       font-weight: 600;

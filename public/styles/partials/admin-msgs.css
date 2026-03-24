@@ -1,0 +1,41 @@
+button {
+  margin-top: 1.3rem;
+  display: inline-block;
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+  background-color: rgba(231, 14, 14, 0.795);
+  border-color: rgb(192, 26, 26, 0.5);
+  color: white;
+  cursor: pointer;
+}
+
+.messages {
+  max-height: 60vh;
+  padding: 0.7rem;
+  background-color: rgba(51, 50, 50, 0.5);
+  border-radius: 8px;
+  overflow: auto;
+
+  & .msg {
+    padding: 0.7rem;
+    border-radius: 8px;
+    background-color: rgba(65, 64, 64, 0.5);
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+
+    & .author {
+      font-weight: 600;
+    }
+
+    & .date {
+      font-size: 0.65rem;
+      margin-bottom: 2rem;
+    }
+
+    & form {
+      align-self: flex-end;
+    }
+  }
+}
