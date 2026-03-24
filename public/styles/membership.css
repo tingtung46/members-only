@@ -1,0 +1,78 @@
+@import url("./reset.css");
+@import url("./partials/header.css");
+
+main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+span {
+  font-size: 0.8rem;
+  color: rgb(253, 57, 57);
+
+  &.validation {
+    display: block;
+    margin-top: 0.5rem;
+  }
+}
+
+button {
+  margin-top: 2rem;
+  display: inline-block;
+  font-weight: 600;
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  background-color: rgba(124, 39, 204, 0.5);
+  border-color: rgba(142, 45, 233, 0.5);
+  color: white;
+  cursor: pointer;
+}
+
+p {
+  & a {
+    color: rgb(21, 193, 206);
+
+    &:hover {
+      color: rgb(22, 213, 226);
+      text-decoration: underline;
+    }
+  }
+}
+
+.wrapper-form {
+  width: 30%;
+  background-color: rgba(65, 64, 64, 0.5);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 2rem 0;
+
+  & h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+}
+
+.input-form {
+  margin-bottom: 1rem;
+
+  & label,
+  & input {
+    display: block;
+  }
+
+  & label {
+    margin-bottom: 0.25rem;
+    font-size: 0.77rem;
+  }
+
+  & input {
+    background-color: rgba(65, 64, 64, 0);
+    width: 100%;
+    border: none;
+    border-bottom: 2px solid white;
+    outline: 0;
+    color: white;
+  }
+}

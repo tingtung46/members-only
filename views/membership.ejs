@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Join the club</title>
+  <link rel="stylesheet" href="/styles/membership.css">
 </head>
 
 <body>
@@ -16,11 +17,11 @@
         <h1>Join the club</h1>
 
         <form action="/membership" method="post">
-          <div>
+          <div class="input-form">
             <label for="membership">Enter the passcode to become a member.</label>
             <input type="password" name="membership" id="membership">
             <% if (locals.err) { %>
-            <span><%= err %></span>
+            <span class="validation"><%= err %></span>
             <% }; %>
           </div>
 

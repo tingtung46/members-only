@@ -32,8 +32,8 @@ button {
   font-weight: 600;
   padding: 0.6rem 1.5rem;
   border-radius: 8px;
-  background-color: rgba(51, 50, 50, 0.5);
-  border-color: white;
+  background-color: rgba(11, 71, 139, 0.5);
+  border-color: rgba(14, 83, 161, 0.5);
   color: white;
   cursor: pointer;
 }
