@@ -36,3 +36,9 @@ header {
     }
   }
 }
+
+@media (max-width: 47.999375rem) {
+  .nav-membership {
+    display: none;
+  }
+}

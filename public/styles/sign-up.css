@@ -89,3 +89,27 @@ span {
     margin-top: 3rem;
   }
 }
+
+@media (max-width: 47.999375rem) {
+  .wrapper-form {
+    width: 55%;
+
+    & h1 {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+@media (max-width: 29.999375rem) {
+  .wrapper-form {
+    width: 60%;
+
+    & h1 {
+      font-size: 1.5rem;
+    }
+  }
+
+  button {
+    padding: 0.5rem 1rem;
+  }
+}
