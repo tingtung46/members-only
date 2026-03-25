@@ -1,4 +1,5 @@
 @import url("./reset.css");
+@import url("./partials/footer.css");
 @import url("./partials/msgs.css");
 
 main {
@@ -6,6 +7,7 @@ main {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  min-height: 80svh;
 }
 
 .wrapper-header {

@@ -1,0 +1,20 @@
+footer {
+  padding: 1rem 2rem;
+
+  & p {
+    text-align: center;
+
+    & a {
+      color: rgb(27, 197, 197);
+      background-color: transparent;
+      font-weight: 500;
+      padding: 0;
+
+      &:hover {
+        text-decoration: underline;
+        color: rgb(31, 221, 221);
+        background-color: transparent;
+      }
+    }
+  }
+}

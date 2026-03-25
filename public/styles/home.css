@@ -1,5 +1,6 @@
 @import url("./reset.css");
 @import url("./partials/header.css");
+@import url("./partials/footer.css");
 @import url("./partials/homepage.css");
 @import url("./partials//msgs.css");
 
@@ -8,6 +9,7 @@ main {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  min-height: 80svh;
 }
 
 a {

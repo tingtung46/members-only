@@ -16,11 +16,13 @@
           <h1>Welcome to the relieve stress club!</h1>
           <p>Lash out your problem or wish here by writing anonymous post here.</p>
         </section>
+
         <section class="auth-user">
           <a href="/log-in">Log in</a>
           <a href="/sign-up" class="sign-up">Sign up</a>
         </section>
       </section>
+
       <% if (locals.msgs && msgs.length) { %>
       <section class="wrapper-messages">
         <div class="messages-details">
@@ -30,7 +32,8 @@
       </section>
       <% }; %>
     </main>
-    </sextion>
+
+    <%- include('./partials/footer.ejs') %>
   </section>
 </body>
 
