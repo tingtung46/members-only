@@ -3,7 +3,7 @@
 const { Client } = require("pg");
 require("dotenv").config();
 
-const { USERNAME, PASSWORD } = process.env;
+const { PGHOST, PGUSER, PGDATABASE, PGPASSWORD } = process.env;
 const SQL = `
 CREATE TABLE IF NOT EXISTS users ( 
   id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS messages (
 async function main() {
   console.log("seeding...");
   const client = new Client({
-    connectionString: `postgresql://${USERNAME}:${PASSWORD}@localhost:5432/members_only`,
+    connectionString: `postgresql://${PGUSER}:${PGPASSWORD}@${PGHOST}/${PGDATABASE}?sslmode=require`,
   });
   await client.connect();
   await client.query(SQL);
